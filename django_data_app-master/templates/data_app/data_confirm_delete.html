@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Data Entry{% endblock %}
+
+{% block content %}
+    <h2>Delete Data Entry</h2>
+    
+    <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <p><strong>Warning:</strong> You are about to delete this data entry. This action cannot be undone.</p>
+    </div>
+    
+    <div class="data-entry">
+        <h3>{{ object.title }}</h3>
+        <div class="data-meta">
+            Author: {{ object.author_name }} | 
+            Date: {{ object.created_date|date:"M d, Y" }}
+        </div>
+        <p>{{ object.content|truncatewords:50 }}</p>
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete Permanently</button>
+            <a href="{% url 'data_detail' object.id %}" class="btn">No, Go Back</a>
+        </div>
+    </form>
+{% endblock %}
