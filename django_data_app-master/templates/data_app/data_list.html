@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ title }}</h2>
+    <p>Browse all submitted data entries below. Anyone can view this data, but only authorized users can edit or delete it.</p>
+    
+    {% if data_entries %}
+        {% for data in data_entries %}
+            <div class="data-entry">
+                <h3 class="data-title">
+                    <a href="{% url 'data_detail' data.id %}">{{ data.title }}</a>
+                </h3>
+                <div class="data-meta">
+                    Submitted by: {{ data.author_name }} | 
+                    Date: {{ data.created_date|date:"M d, Y" }}
+                </div>
+                <p>{{ data.content|truncatewords:30 }}</p>
+                <a href="{% url 'data_detail' data.id %}" class="btn">Read More</a>
+                
+                {% if user.is_authenticated and user.is_staff %}
+                    <a href="{% url 'data_update' data.id %}" class="btn btn-primary">Edit</a>
+                    <a href="{% url 'data_delete' data.id %}" class="btn btn-danger">Delete</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No data entries yet. Be the first to <a href="{% url 'create_data' %}">submit data</a>!</p>
+    {% endif %}
+{% endblock %}

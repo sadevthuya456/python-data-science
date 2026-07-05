@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h2>Login</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input type="text" name="username" id="username" class="form-control" required>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" name="password" id="password" class="form-control" required>
+        </div>
+        
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a href="{% url 'data_list' %}" class="btn">Cancel</a>
+        </div>
+    </form>
+    
+    <div style="margin-top: 20px;">
+        <p>Note: Only admin users can edit or delete data entries.</p>
+        <p>To test admin functionality, you can create a superuser with:</p>
+        <code>python manage.py createsuperuser</code>
+    </div>
+{% endblock %}

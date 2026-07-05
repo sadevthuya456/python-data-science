@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="actions">
+        <a href="{% url 'data_list' %}" class="btn">Back to All Data</a>
+        
+        {% if can_edit %}
+            <a href="{% url 'data_update' data_entry.id %}" class="btn btn-primary">Edit This Entry</a>
+            <a href="{% url 'data_delete' data_entry.id %}" class="btn btn-danger">Delete This Entry</a>
+        {% endif %}
+    </div>
+    
+    <h2>{{ data_entry.title }}</h2>
+    
+    <div class="data-meta">
+        <strong>Author:</strong> {{ data_entry.author_name }}<br>
+        <strong>Submitted on:</strong> {{ data_entry.created_date|date:"F d, Y" }}<br>
+        <strong>Last updated:</strong> {{ data_entry.updated_date|date:"F d, Y" }}
+        
+        {% if data_entry.email %}
+            <br><strong>Contact email:</strong> {{ data_entry.email }}
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <h3>Content:</h3>
+        <p style="white-space: pre-line;">{{ data_entry.content }}</p>
+    </div>
+    
+    <div class="actions" style="margin-top: 30px;">
+        <a href="{% url 'data_list' %}" class="btn">Back to All Data</a>
+        <a href="{% url 'create_data' %}" class="btn btn-primary">Submit New Data</a>
+    </div>
+{% endblock %}
